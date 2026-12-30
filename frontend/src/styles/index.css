@@ -2,19 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Global stylesheet for Tailwind-driven app styling. Future theme tokens and base styles will live here. */
 :root {
-  color-scheme: light;
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: #f8fafc;
-  color: #0f172a;
+  font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(139, 124, 255, 0.16), transparent 32%),
+    radial-gradient(circle at top right, rgba(77, 163, 255, 0.12), transparent 28%),
+    #09090d;
+  color: #e8eaf2;
 }
 
-#root {
-  min-height: 100vh;
+html:not(.dark) body {
+  background:
+    radial-gradient(circle at top left, rgba(139, 124, 255, 0.14), transparent 32%),
+    #161821;
+  color: #e8eaf2;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }

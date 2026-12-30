@@ -1,14 +1,26 @@
-<!--
-Frontend scaffold placeholder.
-This folder contains a React + TypeScript + Vite + TailwindCSS app skeleton.
--->
-# Frontend
+# Cypher-Mind frontend
 
-This scaffold includes:
-- Vite + React + TypeScript configuration
-- TailwindCSS and PostCSS setup
-- ESLint and Prettier configuration
-- Routing placeholders for landing, login, register, unlock, dashboard, and settings pages
-- Placeholder components, services, providers, hooks, and utilities
+React + TypeScript + Vite + Tailwind UI for Cypher-Mind. The vault is local-first and does not require the API. After the master password, a secret phrase opens one independently encrypted vault.
 
-Install dependencies with npm install and start the dev server with npm run dev.
+The web app includes the dashboard, mnemonic password flow, settings, security interface, encrypted local backups, optional ciphertext sync, tags, and custom fields. Production builds apply a strict Content Security Policy.
+
+Capacitor remains in this tree as a leftover shell. Native Android/iOS now lives in `mobile/`.
+
+## Web
+
+```bash
+npm install
+npm run dev
+```
+
+Optional sync uses `/api`. Point the Vite proxy at the Cypher-Mind backend if it is not on port 8000:
+
+```bash
+CIPHERMIND_API_PROXY=http://127.0.0.1:8010 npm run dev
+```
+
+## Production build
+
+```bash
+npm run build
+```

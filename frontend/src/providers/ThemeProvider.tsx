@@ -1,20 +1,34 @@
-import { ReactNode, createContext, useContext, useMemo, useState } from 'react';
+import { ReactNode, createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { THEME_KEY } from '../utils/constants';
+
+type Theme = 'light' | 'dark';
 
 interface ThemeContextValue {
-  theme: 'light' | 'dark';
+  theme: Theme;
   toggleTheme: () => void;
+  setTheme: (theme: Theme) => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
-// Placeholder provider for future theme switching and appearance state.
+function readStoredTheme(): Theme {
+  const stored = localStorage.getItem(THEME_KEY);
+  return stored === 'light' ? 'light' : 'dark';
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [theme, setThemeState] = useState<Theme>(readStoredTheme);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    localStorage.setItem(THEME_KEY, theme);
+  }, [theme]);
 
   const value = useMemo<ThemeContextValue>(
     () => ({
       theme,
-      toggleTheme: () => setTheme((current) => (current === 'light' ? 'dark' : 'light')),
+      setTheme: setThemeState,
+      toggleTheme: () => setThemeState((current) => (current === 'light' ? 'dark' : 'light')),
     }),
     [theme],
   );

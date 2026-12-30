@@ -1,7 +1,5 @@
-// Placeholder hook for theme-related state access.
+import { useTheme } from '../providers/ThemeProvider';
+
 export function useThemeMode() {
-  return {
-    theme: 'light',
-    toggleTheme: () => undefined,
-  };
+  return useTheme();
 }

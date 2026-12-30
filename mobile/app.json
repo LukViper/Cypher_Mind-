@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "Cypher-Mind",
+    "slug": "cypher-mind",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.cyphermind.app",
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "Cypher-Mind uses Face ID only to confirm the local session. It does not replace the master password or secret phrase."
+      }
+    },
+    "android": {
+      "package": "com.cyphermind.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#09090d",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "versionCode": 1,
+      "allowBackup": false,
+      "softwareKeyboardLayoutMode": "resize",
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Cypher-Mind uses Face ID only to confirm the local session."
+        }
+      ],
+      "./plugins/withReleaseBuild"
+    ],
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "backgroundColor": "#09090d"
+  }
+}

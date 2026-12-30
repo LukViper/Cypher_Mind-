@@ -3,4 +3,34 @@ node_modules/
 __pycache__/
 *.pyc
 *.env
+.env
+.venv/
 .vscode/
+*.db
+*.sqlite
+*.sqlite3
+dist/
+*.tsbuildinfo
+frontend/.tsbuild/
+frontend/vite.config.js
+frontend/vite.config.d.ts
+frontend/capacitor.config.js
+frontend/capacitor.config.d.ts
+frontend/android/app/build/
+frontend/android/build/
+
+.DS_Store
+
+# Capacitor / native build artifacts
+frontend/android/.gradle/
+frontend/android/app/build/
+frontend/android/build/
+frontend/android/captures/
+frontend/android/local.properties
+frontend/ios/App/Pods/
+frontend/ios/App/build/
+frontend/ios/DerivedData/
+
+# Release artifacts and Vercel staging
+.deploy/
+.vercel/
